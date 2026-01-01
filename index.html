@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY STUDIO — Build. Launch. Own.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --electric: #00FF41;
+            --midnight: #0A0E27;
+            --steel: #8B92B0;
+            --white: #FFFFFF;
+            --warning: #FF3366;
+            --glow: rgba(0, 255, 65, 0.3);
+            --accent-purple: #9D4EDD;
+            --accent-blue: #4CC9F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--midnight);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated gradient background with organic shapes */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 65, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(157, 78, 221, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(76, 201, 240, 0.05) 0%, transparent 50%);
+            animation: bgShift 20s ease infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.8; transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* Decorative squiggles */
+        .decorative-squiggle {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .squiggle-1 {
+            top: 10%;
+            right: 5%;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .squiggle-2 {
+            bottom: 20%;
+            left: 10%;
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40%;
+            width: auto;
+            filter: drop-shadow(0 0 20px var(--glow));
+        }
+
+        .timer {
+            font-size: 13px;
+            color: var(--steel);
+            display: flex;
+            align-items: center;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .timer-digits {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--warning);
+            letter-spacing: 1px;
+            margin-left: 8px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 120px 0 100px;
+            text-align: center;
+            animation: fadeIn 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .eyebrow {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--electric);
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        h1 {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: clamp(40px, 7vw, 90px);
+            line-height: 1;
+            margin-bottom: 40px;
+            letter-spacing: -2px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--electric) 0%, var(--warning) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 20px;
+            color: var(--steel);
+            max-width: 800px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+            animation: fadeIn 0.8s ease 0.4s both;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 0.8s ease 0.6s both;
+        }
+
+        .btn {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            padding: 20px 50px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+        }
+
+        .btn-primary {
+            background: var(--electric);
+            color: var(--midnight);
+            box-shadow: 0 0 40px var(--glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 60px var(--glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--midnight);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 60px;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeIn 0.8s ease both;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-number {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: 64px;
+            color: var(--electric);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--steel);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: clamp(32px, 5vw, 64px);
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: -1px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--electric), var(--warning));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+            animation: fadeIn 0.8s ease both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .timeline-content {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+            border-color: var(--electric);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            grid-column: 1;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 3;
+        }
+
+        .timeline-marker {
+            grid-column: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .marker-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--midnight);
+            border: 3px solid var(--electric);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            color: var(--electric);
+            box-shadow: 0 0 30px var(--glow);
+        }
+
+        .timeline-hour {
+            font-size: 12px;
+            color: var(--steel);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .timeline-description {
+            font-size: 16px;
+            color: var(--steel);
+            line-height: 1.6;
+        }
+
+        /* What You Get */
+        .deliverables {
+            padding: 120px 0;
+            background: rgba(0, 255, 65, 0.02);
+        }
+
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .deliverable-card {
+            background: rgba(10, 14, 39, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.8s ease both;
+        }
+
+        .deliverable-card:nth-child(1) { animation-delay: 0.1s; }
+        .deliverable-card:nth-child(2) { animation-delay: 0.2s; }
+        .deliverable-card:nth-child(3) { animation-delay: 0.3s; }
+        .deliverable-card:nth-child(4) { animation-delay: 0.4s; }
+        .deliverable-card:nth-child(5) { animation-delay: 0.5s; }
+        .deliverable-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .deliverable-card:hover {
+            border-color: var(--electric);
+            background: rgba(0, 255, 65, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .deliverable-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .deliverable-title {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--electric);
+        }
+
+        .deliverable-description {
+            font-size: 15px;
+            color: var(--steel);
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 120px 0;
+        }
+
+        .pricing-card {
+            max-width: 600px;
+            margin: 60px auto 0;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--electric);
+            border-radius: 24px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 0 60px var(--glow);
+            animation: fadeIn 0.8s ease both;
+        }
+
+        .pricing-tag {
+            font-size: 14px;
+            color: var(--warning);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: 72px;
+            color: var(--electric);
+            margin-bottom: 20px;
+        }
+
+        .price-description {
+            font-size: 18px;
+            color: var(--steel);
+            margin-bottom: 40px;
+        }
+
+        .equity-badge {
+            display: inline-block;
+            background: var(--warning);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        /* CTA Footer */
+        .cta-footer {
+            padding: 120px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-footer h2 {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: clamp(32px, 5vw, 64px);
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        .cta-footer p {
+            font-size: 20px;
+            color: var(--steel);
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--steel);
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric);
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: var(--steel);
+        }
+
+        /* Registration Section */
+        .registration {
+            padding: 120px 0;
+            background: rgba(157, 78, 221, 0.04);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .registration::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: 10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(157, 78, 221, 0.15), transparent);
+            border-radius: 50%;
+            filter: blur(40px);
+            pointer-events: none;
+        }
+
+        .registration-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .registration-intro {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .registration-intro p {
+            font-size: 18px;
+            color: var(--steel);
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--electric);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        input, textarea, select {
+            font-family: 'Space Mono', monospace;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--electric);
+            background: rgba(0, 255, 65, 0.05);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        /* Intelligence Section */
+        .intelligence {
+            padding: 120px 0;
+            background: rgba(0, 255, 65, 0.02);
+        }
+
+        .intelligence-content {
+            max-width: 1000px;
+            margin: 60px auto 0;
+        }
+
+        .intelligence-intro {
+            font-size: 20px;
+            color: var(--steel);
+            text-align: center;
+            line-height: 1.8;
+            margin-bottom: 60px;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .platform-card {
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            border-color: var(--electric);
+            background: rgba(0, 255, 65, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .platform-name {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--electric);
+            margin-bottom: 15px;
+        }
+
+        .platform-description {
+            font-size: 15px;
+            color: var(--steel);
+            line-height: 1.6;
+        }
+
+        .intelligence-highlight {
+            background: rgba(255, 51, 102, 0.1);
+            border: 2px solid var(--warning);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .intelligence-highlight h3 {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: var(--warning);
+            margin-bottom: 20px;
+        }
+
+        .intelligence-highlight p {
+            font-size: 16px;
+            color: var(--steel);
+            line-height: 1.8;
+        }
+
+        /* Partners Section */
+        .partners {
+            padding: 100px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .partners-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 18px;
+            color: var(--steel);
+            line-height: 1.8;
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .partner-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            min-height: 120px;
+        }
+
+        .partner-logo:hover {
+            border-color: var(--electric);
+            background: rgba(0, 255, 65, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .partner-logo-text {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* Capital Growth Section */
+        .capital-growth {
+            padding: 120px 0;
+            background: linear-gradient(135deg, rgba(0, 255, 65, 0.05) 0%, rgba(255, 51, 102, 0.05) 100%);
+        }
+
+        .capital-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .capital-intro {
+            font-size: 20px;
+            color: var(--steel);
+            line-height: 1.8;
+            margin-bottom: 50px;
+        }
+
+        .capital-highlight {
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid var(--electric);
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 40px;
+        }
+
+        .capital-highlight h3 {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            color: var(--electric);
+            margin-bottom: 20px;
+        }
+
+        .capital-highlight p {
+            font-size: 18px;
+            color: var(--steel);
+            line-height: 1.8;
+        }
+
+        .thesis-note {
+            font-size: 15px;
+            color: var(--steel);
+            font-style: italic;
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+        }
+
+        .thesis-note strong {
+            color: var(--electric);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            .timeline::before {
+                left: 40px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 80px 1fr;
+                gap: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                grid-column: 2;
+            }
+
+            .timeline-marker {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats-grid {
+                gap: 40px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/zGpKS9wF/Velocity-AI-Studio-(1).png" alt="Velocity AI Studio">
+                </div>
+                <div class="timer">
+                    <span style="margin-right: 20px;">BUILD TIME: <span class="timer-digits" style="display: inline;">99H</span></span>
+                    <span>COST: <span class="timer-digits" style="display: inline;">$99K</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Decorative Elements -->
+    <svg class="decorative-squiggle squiggle-1" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 100 Q 60 20, 100 60 T 180 100" stroke="#00FF41" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="decorative-squiggle squiggle-2" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M180 100 Q 140 180, 100 140 T 20 100" stroke="#9D4EDD" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="eyebrow">AI-POWERED VENTURE STUDIO</div>
+                <h1>
+                    Build.<br>
+                    Launch.<br>
+                    <span class="gradient-text">Own.</span>
+                </h1>
+                <p class="hero-description">
+                    You bring the vision. One paragraph. One problem. One opportunity. We build everything—brand, platform, app, strategy, team—in 99 hours. Zero equity taken. You own 100% from day one. Fully ready to generate revenue.
+                </p>
+                <div class="cta-group">
+                    <button class="btn btn-primary">START YOUR BUILD</button>
+                    <button class="btn btn-secondary">SEE HOW IT WORKS</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">99</div>
+                        <div class="stat-label">Hours to Revenue</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">0%</div>
+                        <div class="stat-label">Equity Taken</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">You Own</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Support Options</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">From Brief to Revenue in 99 Hours</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-hour">Hour 0</div>
+                            <div class="timeline-title">Submit Your Brief</div>
+                            <div class="timeline-description">
+                                Send us one paragraph describing the problem or opportunity. Include any data you have. That's it. Our AI analyzes market gaps, competitive landscape, and monetization pathways instantly.
+                            </div>
+                        </div>
+                        <div class="timeline-marker">
+                            <div class="marker-circle">1</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-hour">Hour 0-33</div>
+                            <div class="timeline-title">Concept & Foundation</div>
+                            <div class="timeline-description">
+                                We generate company names, positioning, brand identity, and tech architecture. AI builds your core platform, designs UX/UI, and creates initial monetizable assets. Real code. Real design. Real strategy.
+                            </div>
+                        </div>
+                        <div class="timeline-marker">
+                            <div class="marker-circle">2</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-hour">Hour 33-66</div>
+                            <div class="timeline-title">Build & Deploy</div>
+                            <div class="timeline-description">
+                                Full platform development, app deployment, website launch, marketing materials, sales decks, financial models. We assemble your founding team roster and create operational playbooks. Revenue infrastructure activated.
+                            </div>
+                        </div>
+                        <div class="timeline-marker">
+                            <div class="marker-circle">3</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-hour">Hour 66-99</div>
+                            <div class="timeline-title">Revenue Activation & Handoff</div>
+                            <div class="timeline-description">
+                                Final refinements, payment systems live, first customer acquisition channels active. You receive complete access: repositories, admin panels, brand assets, strategy docs. Revenue-ready from hour one.
+                            </div>
+                        </div>
+                        <div class="timeline-marker">
+                            <div class="marker-circle">4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="deliverables">
+            <div class="container">
+                <h2 class="section-title">Everything You Need to Win</h2>
+                <div class="deliverables-grid">
+                    <div class="deliverable-card">
+                        <div class="deliverable-icon">🎯</div>
+                        <div class="deliverable-title">Brand Identity</div>
+                        <div class="deliverable-description">
+                            Company name, positioning, voice, visual identity, logo suite, color system, typography, brand guidelines
+                        </div>
+                    </div>
+                    <div class="deliverable-card">
+                        <div class="deliverable-icon">⚡</div>
+                        <div class="deliverable-title">Platform & Apps</div>
+                        <div class="deliverable-description">
+                            Production-ready web platform, mobile apps (iOS/Android), admin dashboard, API infrastructure, cloud deployment
+                        </div>
+                    </div>
+                    <div class="deliverable-card">
+                        <div class="deliverable-icon">💰</div>
+                        <div class="deliverable-title">Monetizable Assets</div>
+                        <div class="deliverable-description">
+                            Revenue-generating features, digital products, content libraries, subscription models, payment integration
+                        </div>
+                    </div>
+                    <div class="deliverable-card">
+                        <div class="deliverable-icon">📊</div>
+                        <div class="deliverable-title">Strategy & Market</div>
+                        <div class="deliverable-description">
+                            Go-to-market plan, competitive analysis, financial models, pricing strategy, growth roadmap, KPI dashboard
+                        </div>
+                    </div>
+                    <div class="deliverable-card">
+                        <div class="deliverable-icon">👥</div>
+                        <div class="deliverable-title">Team Assembly</div>
+                        <div class="deliverable-description">
+                            Organizational structure, role definitions, hiring playbooks, onboarding materials, culture documentation
+                        </div>
+                    </div>
+                    <div class="deliverable-card">
+                        <div class="deliverable-icon">🚀</div>
+                        <div class="deliverable-title">Launch Support</div>
+                        <div class="deliverable-description">
+                            Sales materials, marketing campaigns, social presence, email sequences, partnership outreach templates
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="registration">
+            <div class="container">
+                <div class="registration-container">
+                    <div class="registration-intro">
+                        <h2 class="section-title">Register Your Profile Now</h2>
+                        <p>
+                            Tell us about yourself and the opportunity you see. Our AI will analyze your profile, match you with optimal ventures, and prepare a custom 99-hour build plan within 24 hours.
+                        </p>
+                    </div>
+
+                    <form id="registrationForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="background">Your Background & Expertise *</label>
+                                <textarea id="background" name="background" placeholder="E.g., 10 years in healthcare tech, former CMO at Series B startup, deep expertise in AI/ML, network of 500+ medical professionals..." required></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="opportunity">Opportunity Brief *</label>
+                                <textarea id="opportunity" name="opportunity" placeholder="Describe the problem you want to solve or the opportunity you've identified. Include any market data, personal insights, or competitive analysis. One paragraph minimum." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="industry">Primary Industry *</label>
+                                <select id="industry" name="industry" required>
+                                    <option value="">Select Industry</option>
+                                    <option value="healthcare">Healthcare & Longevity</option>
+                                    <option value="fintech">Financial Technology</option>
+                                    <option value="ai">AI & Machine Learning</option>
+                                    <option value="climate">Climate & Sustainability</option>
+                                    <option value="education">Education Technology</option>
+                                    <option value="consumer">Consumer & Retail</option>
+                                    <option value="enterprise">Enterprise Software</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeline">Preferred Launch Timeline *</label>
+                                <select id="timeline" name="timeline" required>
+                                    <option value="">Select Timeline</option>
+                                    <option value="immediate">Next 2 Weeks</option>
+                                    <option value="month">Next 30 Days</option>
+                                    <option value="quarter">Next 90 Days</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="resources">Resources & Assets You're Bringing</label>
+                                <textarea id="resources" name="resources" placeholder="E.g., $100K capital ready, exclusive partnership with hospital network, proprietary dataset, existing customer relationships..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">SUBMIT PROFILE</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="intelligence">
+            <div class="container">
+                <h2 class="section-title">Proprietary Intelligence Network</h2>
+                <div class="intelligence-content">
+                    <p class="intelligence-intro">
+                        We don't build in a vacuum. Our AI-powered ecosystem gives you unfair advantages through live talent pools, real-time market intelligence, and precision founder matching.
+                    </p>
+                    
+                    <div class="platform-grid">
+                        <div class="platform-card">
+                            <div class="platform-name">Upper Echelon</div>
+                            <div class="platform-description">
+                                Elite talent network connecting C-suite executives, specialized operators, and domain experts. Real-time availability, verified credentials, instant team assembly.
+                            </div>
+                        </div>
+                        <div class="platform-card">
+                            <div class="platform-name">Dealflow Exchange</div>
+                            <div class="platform-description">
+                                Live market intelligence platform tracking opportunities, competitive movements, and capital flows. AI-powered pattern recognition identifies white space before markets saturate.
+                            </div>
+                        </div>
+                        <div class="platform-card">
+                            <div class="platform-name">Wealthy Women</div>
+                            <div class="platform-description">
+                                Female-led capital network and founder community. Access to mission-aligned investors, strategic advisors, and proven operators in healthcare, longevity, and tech.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intelligence-highlight">
+                        <h3>Founder-Market Fit Analysis</h3>
+                        <p>
+                            Our proprietary AI engine analyzes your background, expertise, network strength, and psychological profile against market dynamics, competitive landscapes, and execution requirements. We match you with opportunities where you have the highest probability of outsized success—then build the entire company around your unique advantages in 48 hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="partners">
+            <div class="container">
+                <h2 class="section-title">Strategic Partners</h2>
+                <p class="partners-intro">
+                    Our ecosystem includes strategic partnerships with leading platforms and capital providers, giving you access to networks, intelligence, and growth capital when you need it.
+                </p>
+                <div class="logo-grid">
+                    <div class="partner-logo">
+                        <svg width="140" height="80" viewBox="0 0 140 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="70" y="35" font-family="Work Sans, sans-serif" font-weight="700" font-size="18" fill="#00FF41" text-anchor="middle">UPPER</text>
+                            <text x="70" y="55" font-family="Work Sans, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="middle">ECHELON</text>
+                        </svg>
+                    </div>
+                    <div class="partner-logo">
+                        <svg width="140" height="80" viewBox="0 0 140 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="70" y="35" font-family="Work Sans, sans-serif" font-weight="700" font-size="16" fill="#4CC9F0" text-anchor="middle">DEALFLOW</text>
+                            <text x="70" y="55" font-family="Work Sans, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF" text-anchor="middle">EXCHANGE</text>
+                        </svg>
+                    </div>
+                    <div class="partner-logo">
+                        <svg width="140" height="80" viewBox="0 0 140 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="70" y="35" font-family="Playfair Display, serif" font-weight="700" font-size="18" fill="#FF3366" text-anchor="middle">Wealthy</text>
+                            <text x="70" y="55" font-family="Playfair Display, serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="middle">Women</text>
+                        </svg>
+                    </div>
+                    <div class="partner-logo">
+                        <svg width="140" height="80" viewBox="0 0 140 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="40" r="15" fill="#9D4EDD" opacity="0.3"/>
+                            <circle cx="45" cy="40" r="15" fill="#9D4EDD" opacity="0.5"/>
+                            <circle cx="60" cy="40" r="15" fill="#9D4EDD"/>
+                            <text x="85" y="46" font-family="Work Sans, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">frich</text>
+                        </svg>
+                    </div>
+                    <div class="partner-logo">
+                        <svg width="140" height="80" viewBox="0 0 140 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 40 L35 25 L50 40 L65 25 L80 40" stroke="#00FF41" stroke-width="3" fill="none"/>
+                            <text x="95" y="35" font-family="Work Sans, sans-serif" font-weight="700" font-size="14" fill="#00FF41" text-anchor="start">VITALITY</text>
+                            <text x="95" y="50" font-family="Work Sans, sans-serif" font-weight="600" font-size="12" fill="#FFFFFF" text-anchor="start">CAPITAL</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="capital-growth">
+            <div class="container">
+                <div class="capital-content">
+                    <h2 class="section-title">Beyond Launch: Growth Capital</h2>
+                    <p class="capital-intro">
+                        We take you to immediate revenue in 99 hours. But what happens when you're ready to scale beyond your initial traction?
+                    </p>
+                    
+                    <div class="capital-highlight">
+                        <h3>Phase 2: Capital Acceleration</h3>
+                        <p>
+                            Once your platform is generating revenue, you may want to consider a capital boost to accelerate growth, expand operations, or dominate your market. If your venture aligns with our investment thesis—particularly in healthcare, longevity, energy resilience, or AI—Vitality Capital can provide growth capital to fuel your next phase.
+                        </p>
+                        <div class="thesis-note">
+                            <strong>Investment Focus:</strong> We back cash-generating businesses led by exceptional operators in markets with structural tailwinds. Our permanent capital structure means we're aligned for the long term—no pressure for quick exits, just sustained value creation.
+                        </div>
+                    </div>
+
+                    <p style="font-size: 16px; color: var(--steel);">
+                        This is entirely optional. You own 100% after our 99-hour build. Capital is available when <em>you</em> decide you want it, on terms that work for your vision.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing">
+            <div class="container">
+                <h2 class="section-title">One Build. One Price. Unlimited Upside.</h2>
+                <div class="pricing-card">
+                    <div class="pricing-tag">Fixed Investment</div>
+                    <div class="price">$99K</div>
+                    <div class="price-description">
+                        99 hours. Complete company. Revenue-generating platform. Professional team. Everything you need to start making money immediately.
+                    </div>
+                    <div class="equity-badge">0% EQUITY • 100% YOURS</div>
+                    <p style="margin-top: 40px; font-size: 15px; color: var(--steel);">
+                        Need ongoing support? Sales team? Marketing army? Intern squad? We offer à la carte support packages post-launch. You decide what you need, when you need it.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-footer">
+            <div class="container">
+                <h2>Ready to Own Your Future?</h2>
+                <p>
+                    Stop giving away equity to incubators and accelerators. Build your company in 99 hours. Keep 100%. Scale on your terms.
+                </p>
+                <button class="btn btn-primary">START YOUR BUILD NOW</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/zGpKS9wF/Velocity-AI-Studio-(1).png" alt="Velocity AI Studio">
+                </div>
+                <div class="footer-links">
+                    <a href="#how">How It Works</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="copyright">© 2025 Velocity Studio. Build fast. Own everything.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message (replace with actual API call)
+            alert('Profile submitted successfully! Our AI is analyzing your information. You\'ll receive a custom build plan within 24 hours.');
+            
+            // Reset form
+            this.reset();
+            
+            // In production, send to your backend:
+            // fetch('/api/register', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(data)
+            // });
+        });
+
+        // Smooth scroll for CTA buttons
+        document.querySelectorAll('.btn-secondary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.how-it-works').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+        });
+
+        // Add entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all major sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
